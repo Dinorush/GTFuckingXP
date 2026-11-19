@@ -1,9 +1,8 @@
 ﻿using Agents;
 using AIGraph;
 using AK;
-using Expansions.Information.PackConverter;
-using Expansions.Information.ToolAbility;
-using Expansions.Patches.ToolAbility;
+using XpExpansions.Information.ToolAbility;
+using XpExpansions.Patches.ToolAbility;
 using GTFO.API;
 using GTFuckingXP.Information.Level;
 using HarmonyLib;

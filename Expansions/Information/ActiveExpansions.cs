@@ -7,5 +7,6 @@
         public bool LivingBioAbility { get; set; } = false;
         public bool PackConverter { get; set; } = true;
         public bool ToolAbility { get; set; } = true;
+        public bool DashAbility { get; set; } = true;
     }
 }

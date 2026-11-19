@@ -1,4 +1,4 @@
-﻿namespace Expansions.Information.PackConverter
+﻿namespace XpExpansions.Information.PackConverter
 {
     public class PackConverterData
     {

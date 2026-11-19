@@ -3,7 +3,7 @@ using HarmonyLib;
 using Player;
 using XpExpansions.Manager;
 
-namespace Expansions.Patches.DoubleJump
+namespace XpExpansions.Patches.DoubleJump
 {
     [HarmonyPatch]
     internal static class PLOC_Patches

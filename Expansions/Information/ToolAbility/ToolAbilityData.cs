@@ -1,4 +1,4 @@
-﻿namespace Expansions.Information.PackConverter
+﻿namespace XpExpansions.Information.ToolAbility
 {
     public class ToolAbilityData
     {

@@ -3,7 +3,7 @@ using HarmonyLib;
 using Player;
 using XpExpansions.Manager;
 
-namespace Expansions.Patches.PackConverter
+namespace XpExpansions.Patches.PackConverter
 {
     internal static class ResourcePatches
     {

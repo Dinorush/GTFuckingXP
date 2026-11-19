@@ -1,7 +1,7 @@
 ﻿using HarmonyLib;
 using Player;
 
-namespace Expansions.Patches.DoubleJump
+namespace XpExpansions.Patches.DoubleJump
 {
     [HarmonyPatch]
     internal static class FallDamagePatches

@@ -3,7 +3,7 @@ using HarmonyLib;
 using UnityEngine;
 using XpExpansions.Manager;
 
-namespace Expansions.Patches.DoubleJump
+namespace XpExpansions.Patches.DoubleJump
 {
     [HarmonyPatch]
     internal static class SuperJumpPatches
