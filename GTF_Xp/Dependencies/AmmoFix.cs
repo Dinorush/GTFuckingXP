@@ -18,7 +18,6 @@ namespace GTFuckingXP.Dependencies
 
         public static void TryApplyPatches(Harmony harmony)
         {
-            // SpreadStartingAmmo does both patches if ETC does not exist
             if (HasSSA) return;
 
             harmony.PatchAll(typeof(SSA_InventorySlotPatches));
