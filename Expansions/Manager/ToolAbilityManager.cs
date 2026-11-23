@@ -1,9 +1,8 @@
 ﻿using Agents;
 using AIGraph;
 using AK;
-using Expansions.Information.PackConverter;
-using Expansions.Information.ToolAbility;
-using Expansions.Patches.ToolAbility;
+using XpExpansions.Information.ToolAbility;
+using XpExpansions.Patches.ToolAbility;
 using GTFO.API;
 using GTFuckingXP.Information.Level;
 using HarmonyLib;
@@ -192,6 +191,7 @@ namespace XpExpansions.Manager
             transform.rotation = data.rotation;
             if (data.courseNode.TryGet(out var node))
                 mine.m_courseNode = node;
+            mine.m_detection.DetectionRange = 0;
             mine.Sound.Post(EVENTS.STICKYMINEATTACH, data.position);
         }
 

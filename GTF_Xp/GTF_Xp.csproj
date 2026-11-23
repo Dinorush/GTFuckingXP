@@ -10,9 +10,9 @@
   </PropertyGroup>
 
 	<Import Project="Dependencies.props" />
-	
-  <ItemGroup>
-    <ProjectReference Include="..\EndskApiNet\EndskApiNet.csproj" />
-  </ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\EndskApiNet\EndskApiNet.csproj" />
+	</ItemGroup>
 
 </Project>

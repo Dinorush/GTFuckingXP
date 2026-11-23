@@ -3,7 +3,7 @@ using Player;
 using UnityEngine;
 using XpExpansions.Manager;
 
-namespace Expansions.Information.ToolAbility
+namespace XpExpansions.Information.ToolAbility
 {
     public class ToolAbilityHandler : MonoBehaviour
     {

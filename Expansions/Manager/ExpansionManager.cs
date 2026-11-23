@@ -113,6 +113,11 @@ namespace XpExpansions.Manager
                 {
                     managers.Add(new ToolAbilityManager());
                 }
+
+                if (activeExpansions.DashAbility)
+                {
+                    managers.Add(new DashManager());
+                }
             }
 
             return managers;

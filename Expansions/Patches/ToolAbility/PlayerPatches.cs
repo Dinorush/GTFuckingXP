@@ -1,8 +1,8 @@
-﻿using Expansions.Information.ToolAbility;
+﻿using XpExpansions.Information.ToolAbility;
 using HarmonyLib;
 using Player;
 
-namespace Expansions.Patches.ToolAbility
+namespace XpExpansions.Patches.ToolAbility
 {
     internal static class PlayerPatches
     {

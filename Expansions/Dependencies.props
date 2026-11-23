@@ -21,11 +21,6 @@
 		<PluginsFolder>$(GameFolder)/BepInEx/plugins</PluginsFolder>
 	</PropertyGroup>
 
-	<!-- NuGet Packages -->
-	<ItemGroup>
-		<PackageReference Include="VersionInfoGenerator" Version="2.0.0" PrivateAssets="all" />
-	</ItemGroup>
-
 	<!-- Assemblies -->
 	<ItemGroup>
 		<!-- BepInEx -->

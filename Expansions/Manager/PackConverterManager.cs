@@ -1,10 +1,8 @@
-﻿using Expansions.Information.PackConverter;
-using Expansions.Patches.PackConverter;
+﻿using XpExpansions.Information.PackConverter;
+using XpExpansions.Patches.PackConverter;
 using GTFuckingXP.Information.Level;
 using HarmonyLib;
 using Player;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using XpExpansions.Information;
 
 namespace XpExpansions.Manager
