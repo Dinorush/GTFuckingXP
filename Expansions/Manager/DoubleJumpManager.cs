@@ -1,10 +1,9 @@
 ﻿using EndskApi.Api;
-using Expansions.Patches.DoubleJump;
+using XpExpansions.Patches.DoubleJump;
 using GTFuckingXp.Information;
 using GTFuckingXP.Information.Level;
 using HarmonyLib;
 using MTFO.Managers;
-using System.Text.Json;
 using XpExpansions.Information;
 using XpExpansions.Information.DoubleJump;
 

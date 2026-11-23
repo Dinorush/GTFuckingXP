@@ -16,7 +16,6 @@ namespace XpExpansions.Information.Dash
         private Vector3 _dashDirection = Vector3.zero;
         private const float BUFFER_TIME = 0.15f;
         
-
         private void Awake()
         {
             _player = GetComponent<PlayerAgent>();
@@ -28,22 +27,12 @@ namespace XpExpansions.Information.Dash
         {
             var state = _locomotion.m_currentStateEnum;
             float time = Clock.Time;
-            bool allow;
-            switch (state)
+            var allow = state switch
             {
-                case PlayerLocomotion.PLOC_State.Stand: 
-                case PlayerLocomotion.PLOC_State.Run:
-                    allow = !DashManager.ActiveAbility.AirOnly;
-                    break;
-                case PlayerLocomotion.PLOC_State.Jump: 
-                case PlayerLocomotion.PLOC_State.Fall:
-                    allow = true;
-                    break;
-                default:
-                    allow = false;
-                    break;
-            }
-
+                PlayerLocomotion.PLOC_State.Stand or PlayerLocomotion.PLOC_State.Run => !DashManager.ActiveAbility.AirOnly,
+                PlayerLocomotion.PLOC_State.Jump or PlayerLocomotion.PLOC_State.Fall => true,
+                _ => false,
+            };
             if (!allow)
             {
                 _dashEnd = 0f;

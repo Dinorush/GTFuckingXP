@@ -191,6 +191,7 @@ namespace XpExpansions.Manager
             transform.rotation = data.rotation;
             if (data.courseNode.TryGet(out var node))
                 mine.m_courseNode = node;
+            mine.m_detection.DetectionRange = 0;
             mine.Sound.Post(EVENTS.STICKYMINEATTACH, data.position);
         }
 

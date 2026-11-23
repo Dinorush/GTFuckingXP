@@ -10,13 +10,18 @@
                 DataChanges = new()
                 {
                     new()
+                    {
+                        Duration = 0.25f,
+                        Cooldown = 2.5f,
+                        Speed = 14f
+                    }
                 }
             }
         };
 
         public int LevelLayoutID { get; set; } = 0;
         public string DebugName { get; set; } = string.Empty;
-        public List<LevelData> DataChanges { get; set; } = new();
+        public List<LevelData> DataChanges { get; set; } = new();   
 
         public class LevelData
         {

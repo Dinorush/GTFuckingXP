@@ -24,6 +24,14 @@
         ToolCapacity,
         ExplosionResistance,
         BulletResistance,
+        WeaponStaggerMultiplier,
+        MeleeStaggerMultiplier,
+        WeaponLifesteal,
+        MeleeLifesteal,
+        WeaponBackstabMultiplier,
+        MeleeBackstabMultiplier,
+        EnemyRandomAggroMultiplier,
+        EnemyAggroPlus,
         Count
     }
 }

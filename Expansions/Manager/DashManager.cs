@@ -1,17 +1,13 @@
-﻿using EndskApi.Api;
-using GTFuckingXP.Information.Level;
-using Il2CppInterop.Runtime.Injection;
+﻿using GTFuckingXP.Information.Level;
 using Player;
-using System.Text.Json;
 using XpExpansions.Information;
 using XpExpansions.Information.Dash;
-using XpExpansions.Information.ToolAbility;
 
 namespace XpExpansions.Manager
 {
     internal class DashManager : BaseManager
     {
-        private const string _expansionFileName = "Dash.json";
+        private const string _expansionFileName = "DashExpansion.json";
 
         public static DashData.LevelData ActiveAbility { get; private set; } = new();
         private static List<DashData> JsonData = new();
