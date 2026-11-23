@@ -49,8 +49,6 @@ namespace GTFuckingXP.Patches
             }
 
             var playerList = PlayerManager.PlayerAgentsInLevel;
-            while (_aggroMods.Count < playerList.Count)
-                _aggroMods.Add(new());
 
             bool updateLevels = Clock.Time != _levelUpdateTime;
             if (updateLevels)
@@ -59,6 +57,8 @@ namespace GTFuckingXP.Patches
             foreach (var player in playerList)
             {
                 var index = player.PlayerSlotIndex;
+                while (_aggroMods.Count < index)
+                    _aggroMods.Add(new());
                 var mod = _aggroMods[index];
                 mod.valid = player.Alive && player.DimensionIndex == __instance.m_ai.Agent.DimensionIndex;
 
