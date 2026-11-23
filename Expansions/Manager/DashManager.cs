@@ -1,4 +1,5 @@
 ﻿using GTFuckingXP.Information.Level;
+using Il2CppInterop.Runtime.Injection;
 using Player;
 using XpExpansions.Information;
 using XpExpansions.Information.Dash;
@@ -14,6 +15,7 @@ namespace XpExpansions.Manager
 
         public override void Initialize()
         {
+            ClassInjector.RegisterTypeInIl2Cpp<DashHandler>();
             WriteDefaultJsonBlocks();
             UpdateEverything();
         }

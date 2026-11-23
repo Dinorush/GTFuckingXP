@@ -64,7 +64,7 @@ namespace XpExpansions.Information.Dash
 
         private bool ShouldDash(float time)
         {
-            if (!_hasReleased || time < _dashCooldown || !_locomotion.InputIsForwardEnoughForRun()) return false;
+            if (!_hasReleased || time < _dashCooldown || _locomotion.InputIsForwardEnoughForRun()) return false;
 
             if (_bufferTime > time) return true;
 
