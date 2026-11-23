@@ -29,8 +29,8 @@ namespace XpExpansions.Information.Dash
             float time = Clock.Time;
             var allow = state switch
             {
-                PlayerLocomotion.PLOC_State.Stand or PlayerLocomotion.PLOC_State.Run => !DashManager.ActiveAbility.AirOnly,
-                PlayerLocomotion.PLOC_State.Jump or PlayerLocomotion.PLOC_State.Fall => true,
+                PlayerLocomotion.PLOC_State.Stand or PlayerLocomotion.PLOC_State.Run => DashManager.ActiveAbility.AllowOnGround,
+                PlayerLocomotion.PLOC_State.Jump or PlayerLocomotion.PLOC_State.Fall => DashManager.ActiveAbility.AllowInAir,
                 _ => false,
             };
             if (!allow)

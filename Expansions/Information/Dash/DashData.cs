@@ -32,7 +32,8 @@
             public float Cooldown { get; set; } = 0f;
             public float Speed { get; set; } = 0f;
             public bool DisableGravity { get; set; } = true;
-            public bool AirOnly { get; set; } = false;
+            public bool AllowInAir { get; set; } = true;
+            public bool AllowOnGround { get; set; } = true;
         }
     }
 }
