@@ -23,9 +23,9 @@ namespace GTFuckingXP
     [BepInDependency("Endskill.EndskApi", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("com.dak.FloatingTextAPI", BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency("Dinorush.ModifierAPI", BepInDependency.DependencyFlags.HardDependency)]
+    [BepInDependency(AmmoFix.TBF_GUID, BepInDependency.DependencyFlags.HardDependency)]
     [BepInDependency(PartialData.PLUGIN_GUID, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(AmmoFix.SSA_GUID, BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInDependency(AmmoFix.ETC_GUID, BepInDependency.DependencyFlags.SoftDependency)]
     public class BepInExLoader : BasePlugin
     {
         public const string
