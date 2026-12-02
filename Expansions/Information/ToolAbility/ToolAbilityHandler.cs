@@ -13,6 +13,7 @@ namespace XpExpansions.Information.ToolAbility
         public static bool InMineMode => Exists && Instance.DoMineUpdate;
         public static bool InSentryMode => Exists && Instance.DoSentryUpdate;
         private static PUI_InteractionPrompt s_interactPrompt = null!;
+        private static (GameObject fill, GameObject bg) s_interactPromptBars = (null!, null!);
         public static bool CheckCanPlaceIgnoreHidden(MineDeployerFirstPerson deployer)
         {
             var fpHolder = deployer.FPItemHolder;
@@ -35,6 +36,9 @@ namespace XpExpansions.Information.ToolAbility
         private ProgressGradient _slimGradient = null!;
         private ProgressGradient _selectedGradient = null!;
 
+        private bool _initialRecallingTool = false;
+        private float _initialRecallProgress = 0;
+        private const float InitialRecallTime = 0.5f;
         private float _recallDuration = 1f;
         private float _recallDeltaMod = 0;
         private bool _recallingTool = false;
@@ -71,8 +75,9 @@ namespace XpExpansions.Information.ToolAbility
                 s_interactPrompt = GuiManager.InteractionLayer.AddRectComp("Gui/Player/PUI_InteractionPrompt_CellUI", GuiAnchor.MidCenter, new Vector2(0.0f, 0.0f), null).Cast<PUI_InteractionPrompt>();
                 // Disable bar
                 s_interactPrompt.transform.localPosition = new Vector3(0, -360, 0);
-                s_interactPrompt.transform.GetChild(2).gameObject.SetActive(false);
-                s_interactPrompt.transform.GetChild(3).gameObject.SetActive(false);
+                s_interactPromptBars = (s_interactPrompt.transform.GetChild(2).gameObject, s_interactPrompt.transform.GetChild(3).gameObject);
+                s_interactPromptBars.fill.SetActive(false);
+                s_interactPromptBars.bg.SetActive(false);
                 // -----------
                 s_interactPrompt.SetVisible(false);
             }
@@ -142,7 +147,10 @@ namespace XpExpansions.Information.ToolAbility
                     CheckToggleRecall(Text.Get(1420u), InputAction.Reload);
                 }
                 else
+                {
                     s_interactPrompt.SetVisible(false);
+                    StopInitialRecall();
+                }
             }
 
             if (_recallingTool && ToolRecallProgress == 1)
@@ -188,21 +196,50 @@ namespace XpExpansions.Information.ToolAbility
 
         private void CheckToggleRecall(string toolName, InputAction toggleAction)
         {
-            if (InputMapper.GetButtonDownKeyMouse(toggleAction, _player.InputFilter))
+            if (FocusStateManager.CurrentState != eFocusState.FPS)
+            {
+                if (!_recallingTool)
+                    StopInitialRecall();
+                return;
+            }
+
+            if (_initialRecallingTool)
+            {
+                if (InputMapper.GetButtonKeyMouse(toggleAction, _player.InputFilter))
+                {
+                    _initialRecallProgress += Clock.Delta / InitialRecallTime;
+                    if (_initialRecallProgress >= 1)
+                    {
+                        StopInitialRecall(finished: true);
+                        _recallingTool = true;
+                        s_interactPrompt.SetPrompt($"Cancel {toolName} Recall", Text.Format(825u, InputMapper.GetBindingName(toggleAction)));
+                        if (_mode == ToolMode.Sentry)
+                            _recallDeltaMod = ToolAbilityManager.ActiveAbility.SentryRecallSpeed / _recallDuration;
+                        else
+                            _recallDeltaMod = ToolAbilityManager.ActiveAbility.MineRecallSpeed / _recallDuration;
+                    }
+                    else
+                        s_interactPrompt.SetTimerFill(_initialRecallProgress);
+                }
+                else
+                    StopInitialRecall();
+            }
+            else if (InputMapper.GetButtonDownKeyMouse(toggleAction, _player.InputFilter))
             {
                 if (!_recallingTool)
                 {
-                    _recallingTool = true;
+                    _initialRecallingTool = true;
                     _sound.Post(AK.EVENTS.INTERACT_TOOL_START);
+                    s_interactPrompt.SetPrompt($"Start {toolName} Recall", Text.Format(827u, InputMapper.GetBindingName(toggleAction)));
                     s_interactPrompt.SetVisible(true);
-                    s_interactPrompt.SetPrompt($"Cancel {toolName} Recall", Text.Format(825u, InputMapper.GetBindingName(toggleAction)));
-                    if (_mode == ToolMode.Sentry)
-                        _recallDeltaMod = ToolAbilityManager.ActiveAbility.SentryRecallSpeed / _recallDuration;
-                    else
-                        _recallDeltaMod = ToolAbilityManager.ActiveAbility.MineRecallSpeed / _recallDuration;
+                    s_interactPrompt.SetTimerFill(0);
+                    s_interactPromptBars.fill.SetActive(true);
+                    s_interactPromptBars.bg.SetActive(true);
                 }
                 else
+                {
                     StopRecall();
+                }
             }
         }
 
@@ -214,6 +251,23 @@ namespace XpExpansions.Information.ToolAbility
                 _sound.Post(finished ? AK.EVENTS.INTERACT_TOOL_FINISHED : AK.EVENTS.INTERACT_TOOL_CANCEL);
                 ToolRecallProgress = 0;
                 s_interactPrompt.SetVisible(false);
+            }
+        }
+
+        private void StopInitialRecall(bool finished = false)
+        {
+            if (_initialRecallingTool)
+            {
+                _initialRecallingTool = false;
+                _initialRecallProgress = 0;
+                s_interactPromptBars.fill.SetActive(false);
+                s_interactPromptBars.bg.SetActive(false);
+
+                if (!finished)
+                {
+                    s_interactPrompt.SetVisible(false);
+                    _sound.Post(AK.EVENTS.INTERACT_TOOL_CANCEL);
+                }
             }
         }
 
@@ -231,6 +285,7 @@ namespace XpExpansions.Information.ToolAbility
             _sentry = null;
             _activeInteract = null;
             StopRecall();
+            StopInitialRecall();
         }
 
         internal void OnDeployerWield(MineDeployerFirstPerson deployer)
@@ -249,6 +304,7 @@ namespace XpExpansions.Information.ToolAbility
             _mineDeployer = null;
             _activeInteract = null;
             StopRecall();
+            StopInitialRecall();
             _activeMines.Clear();
         }
 
@@ -272,6 +328,7 @@ namespace XpExpansions.Information.ToolAbility
             {
                 _activeInteract = null;
                 StopRecall();
+                StopInitialRecall();
             }
         }
 

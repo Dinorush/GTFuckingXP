@@ -19,7 +19,7 @@ namespace XpExpansions
         MODNAME = "XpExpansions",
         AUTHOR = "Endskill",
         GUID = AUTHOR + "." + MODNAME,
-        VERSION = "1.2.0";
+        VERSION = "1.2.1";
 
         public override void Load()
         {
